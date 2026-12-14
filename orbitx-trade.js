@@ -288,3 +288,19 @@ function selesaiTrade(){
 }
 resize();
 updateSaldo();
+function updateTimeAxis(){
+  let el = document.getElementById('timeAxis');
+  if(!el) return;
+  let now = new Date();
+  let jam = [];
+  for(let i=5;i>=0;i--){
+    let t = new Date(now.getTime() - i*2*60000);
+    let j = String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    jam.push('<span>'+j+'</span>');
+  }
+  jam[5] = '<span style="color:#ffcc00">'+jam[5].replace('<span>','').replace('</span>','')+'</span>';
+  el.innerHTML = jam.join('');
+}
+setInterval(updateTimeAxis, 1000);
+updateTimeAxis();
+
