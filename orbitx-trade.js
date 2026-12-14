@@ -21,13 +21,14 @@ let investasi = 15000;
 let tradeAktif = null;
 let countdownInt = null;
 let pairNow = 'ORBIT/USD';
-let pairPrices = {'ORBIT/USD':1.43839,'BTC/USD':97000,'EUR/USD':1.0850,'XAU/USD':2650};
+let pairPrices = {'ORBIT/USD':1.43839,'BTC/USD':97000,'EUR/USD':1.0850,'XAU/USD':2650,'BBCA':10150,'BBRI':4250,'BMRI':6100,'TLKM':2850,'ASII':5050,'ANTM':1725,'GOTO':68};
 let totalTrade = 0;
 let winTrade = 0;
 
 function formatHarga(h){
   if(pairNow==='BTC/USD') return h.toLocaleString('en-US',{maximumFractionDigits:0});
   if(pairNow==='XAU/USD') return h.toLocaleString('en-US',{maximumFractionDigits:2, minimumFractionDigits:2});
+  if(['BBCA','BBRI','BMRI','TLKM','ASII','ANTM','GOTO'].includes(pairNow)) return 'Rp ' + Math.round(h).toLocaleString('id-ID');
   return h.toLocaleString('en-US',{maximumFractionDigits:5, minimumFractionDigits:5});
 }
 function buatCandleAwal(){
@@ -150,7 +151,17 @@ function updateIndikator(){
   }
 }
 
-function gantiPair(){ pairNow = document.getElementById('pairSelect').value; harga = pairPrices[pairNow]; buatCandleAwal(); draw(); }
+function gantiPair(){ pairNow = document.getElementById('pairSelect').value; harga = pairPrices[pairNow]; buatCandleAwal(); draw(); updateBadgePasar(); }
+function updateBadgePasar(){
+  let badge = document.getElementById('marketBadge');
+  let hargaEl = document.getElementById('hargaNow');
+  if(!badge) return;
+  if(['BBCA','BBRI','BMRI','TLKM','ASII','ANTM','GOTO'].includes(pairNow)){ badge.innerText='SAHAM IDX'; badge.className='market-badge saham'; if(hargaEl) hargaEl.className='harga saham'; }
+  else if(pairNow==='BTC/USD'||pairNow==='ORBIT/USD'){ badge.innerText='CRYPTO'; badge.className='market-badge crypto'; if(hargaEl) hargaEl.className='harga up'; }
+  else if(pairNow==='EUR/USD'){ badge.innerText='FOREX'; badge.className='market-badge forex'; if(hargaEl) hargaEl.className='harga up'; }
+  else if(pairNow==='XAU/USD'){ badge.innerText='GOLD'; badge.className='market-badge gold'; if(hargaEl) hargaEl.className='harga up'; }
+  if(hargaEl) hargaEl.innerText = formatHarga(harga);
+}
 function ubahWaktu(d){ waktuTrade = Math.max(30, Math.min(300, waktuTrade+d)); let m=Math.floor(waktuTrade/60), s=waktuTrade%60; document.getElementById('waktuInput').value = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; }
 function ubahInvest(d){ investasi = Math.max(1000, investasi+d); document.getElementById('investInput').value = investasi.toLocaleString('id-ID'); updatePayout(); }
 function updatePayout(){ let inv = parseInt(document.getElementById('investInput').value.replace(/\D/g,'')) || 15000; investasi = inv; document.getElementById('payoutText').innerText = 'Rp ' + Math.floor(inv*0.9).toLocaleString('id-ID'); }
