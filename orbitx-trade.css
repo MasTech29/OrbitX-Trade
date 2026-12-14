@@ -127,3 +127,16 @@ main{height:calc(100vh - 60px) !important;display:flex !important;overflow:hidde
 #timeAxis{flex:none !important}
 .info-bar{flex:none !important}
 .right{height:100% !important;overflow-y:auto !important;overflow-x:hidden !important}
+/* KHUSUS HP - CHART DI ATAS, BISA SCROLL */
+@media(max-width:900px){
+  body{height:auto !important;overflow-y:auto !important}
+  main{height:auto !important;flex-direction:column !important;overflow:visible !important}
+  .left{height:auto !important;overflow:visible !important;order:1 !important;width:100% !important}
+  #chart{height:320px !important;min-height:320px !important;max-height:320px !important;flex:none !important}
+  #timeAxis{flex:none !important}
+  .info-bar{flex:none !important;flex-wrap:wrap;gap:4px}
+  .right{height:auto !important;overflow:visible !important;order:2 !important;width:100% !important;max-height:none !important}
+  header{flex-wrap:wrap;gap:8px}
+  .logo{font-size:18px}
+  .saldo-box{flex:1}
+}
