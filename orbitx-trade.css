@@ -107,3 +107,13 @@ main{height:auto;min-height:calc(100vh - 60px);align-items:flex-start}
   #chart{height:420px !important}
   .right{width:100%;max-height:none;overflow-y:visible}
 }
+/* BALIKIN KE 1 LAYAR - BIAR GRAFIK KELIATAN FULL + JAM KELIATAN */
+body{height:100vh !important;overflow:hidden !important}
+main{height:calc(100vh - 60px) !important;display:flex !important}
+.left{height:100% !important;display:flex !important;flex-direction:column !important;min-height:0 !important}
+.toolbar{flex:none}
+.market-tabs{flex:none}
+#chart{flex:1 !important;min-height:0 !important;height:auto !important}
+#timeAxis{flex:none !important;padding:6px 92px 6px 14px !important}
+.info-bar{flex:none !important}
+.right{height:100% !important;overflow-y:auto !important;max-height:none !important;padding-bottom:20px !important}
