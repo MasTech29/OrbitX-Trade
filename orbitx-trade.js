@@ -163,7 +163,8 @@ auth.onAuthStateChanged(async (user)=>{
     document.getElementById('loginModal').style.display='none';
     document.getElementById('userEmail').innerText = user.email;
     let doc = await db.collection('users').doc(user.uid).get();
-    if(doc.exists()){
+    let docAda = (typeof doc.exists === 'function' ? doc.exists() : doc.exists);
+    if(docAda){
       let data = doc.data();
       saldo = data.saldo ?? 150000000;
       totalTrade = data.totalTrade || 0;
@@ -175,7 +176,9 @@ auth.onAuthStateChanged(async (user)=>{
       winTrade = 0;
     }
     updateSaldo();
-    simpanKeCloud();
+    if(!docAda){
+      simpanKeCloud();
+    }
   }
 });
 async function simpanKeCloud(){
