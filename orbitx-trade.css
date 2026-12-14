@@ -140,3 +140,15 @@ main{height:calc(100vh - 60px) !important;display:flex !important;overflow:hidde
   .logo{font-size:18px}
   .saldo-box{flex:1}
 }
+/* HP - CHART NEMPEL DI ATAS, GA ILANG PAS SCROLL */
+@media(max-width:900px){
+  .left{position:sticky !important;top:0 !important;z-index:50 !important;background:#0b0014 !important;padding-bottom:4px !important;box-shadow:0 4px 20px rgba(0,0,0,.6) !important}
+  .toolbar{padding:8px !important}
+  .toolbar select{font-size:12px;padding:7px}
+  .toolbar .harga{font-size:16px}
+  .market-tabs{display:none !important} /* di HP tab nya disembunyiin biar chart lebih gede */
+  #chart{height:300px !important;min-height:300px !important;max-height:300px !important}
+  #timeAxis{font-size:11px !important;padding:6px 70px 6px 10px !important}
+  .info-bar{font-size:10px !important;gap:6px !important}
+  .right{padding-top:10px !important}
+}
