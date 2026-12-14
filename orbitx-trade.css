@@ -85,3 +85,11 @@ header{box-shadow:0 4px 20px rgba(0,0,0,.5);position:relative;z-index:10}
 
 /* Biar di HP tab nya ga berantakan */
 @media(max-width:900px){.market-tabs button{font-size:10px;padding:7px 2px}}
+/* FIX DESKRIPSI KETUTUPAN + JURNAL DEMPETAN */
+.right{padding-bottom:40px}
+.disclaimer{display:block;padding-bottom:30px;margin-bottom:20px;line-height:1.6}
+.jurnal{overflow:visible}
+.jurnal #historyList{display:flex;flex-direction:column;gap:4px}
+.jurnal #historyList > div{flex-wrap:wrap;gap:4px}
+.jurnal #historyList > div span:first-child{flex:1;min-width:140px}
+.jurnal #historyList > div span:last-child{text-align:right;white-space:nowrap}
