@@ -93,3 +93,17 @@ header{box-shadow:0 4px 20px rgba(0,0,0,.5);position:relative;z-index:10}
 .jurnal #historyList > div{flex-wrap:wrap;gap:4px}
 .jurnal #historyList > div span:first-child{flex:1;min-width:140px}
 .jurnal #historyList > div span:last-child{text-align:right;white-space:nowrap}
+/* FIX BIAR BISA SCROLL KE BAWAH + JAM KELIATAN */
+body{height:auto;min-height:100vh;overflow-y:auto;overflow-x:hidden}
+main{height:auto;min-height:calc(100vh - 60px);align-items:flex-start}
+.left{height:auto;min-height:80vh}
+#chart{height:520px !important;min-height:420px;flex:none}
+.info-bar{position:relative;z-index:5;background:#12051f}
+.right{max-height:none;overflow-y:visible;padding-bottom:60px}
+@media(max-width:900px){
+  body{overflow-y:auto}
+  main{flex-direction:column;height:auto}
+  .left{height:auto;width:100%}
+  #chart{height:420px !important}
+  .right{width:100%;max-height:none;overflow-y:visible}
+}
