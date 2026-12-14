@@ -165,12 +165,17 @@ auth.onAuthStateChanged(async (user)=>{
     let doc = await db.collection('users').doc(user.uid).get();
     if(doc.exists()){
       let data = doc.data();
-      saldo = data.saldo || 150000000;
+      saldo = data.saldo ?? 150000000;
       totalTrade = data.totalTrade || 0;
       winTrade = data.winTrade || 0;
       if(data.history){ document.getElementById('historyList').innerHTML = data.history; document.getElementById('tradeCount').innerText = totalTrade; }
-      updateSaldo();
+    } else {
+      saldo = 150000000;
+      totalTrade = 0;
+      winTrade = 0;
     }
+    updateSaldo();
+    simpanKeCloud();
   }
 });
 async function simpanKeCloud(){
@@ -202,6 +207,7 @@ function bukaTrade(dir){
   if(alasan.length < 5){ alert('Isi dulu alasan analisa lu bro!'); return; }
   if(investasi > saldo){ alert('Saldo latihan kurang bro!'); return; }
   saldo -= investasi; updateSaldo();
+  simpanKeCloud();
   tradeAktif = {dir, openPrice:harga, invest:investasi, sisa:waktuTrade, pair:pairNow, alasan};
   document.getElementById('activeTrade').style.display='block';
   document.getElementById('tradeDir').innerText = dir;
