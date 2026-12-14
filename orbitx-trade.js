@@ -56,19 +56,23 @@ window.addEventListener('resize', resize);
 function draw(){
   let W = canvas.width, H = canvas.height;
   ctx.clearRect(0,0,W,H);
+  let rightW = 78;
+  let bottomH = 22;
+  let CW = W - rightW;
+  let CH = H - bottomH;
   ctx.strokeStyle = '#2a1a4a';
-  for(let x=0;x<W;x+=60){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-  for(let y=0;y<H;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  for(let x=0;x<CW;x+=60){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,CH); ctx.stroke(); }
+  for(let y=0;y<CH;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(CW,y); ctx.stroke(); }
   let all = candles.flatMap(c=>[c.high,c.low]);
   let max = Math.max(...all), min = Math.min(...all);
   let pad = (max-min)*0.2 || 0.001; max+=pad; min-=pad;
-  let cw = W / candles.length;
+  let cw = CW / candles.length;
   candles.forEach((c,i)=>{
     let x = i*cw + cw/2;
-    let yH = H - ((c.high-min)/(max-min))*H;
-    let yL = H - ((c.low-min)/(max-min))*H;
-    let yO = H - ((c.open-min)/(max-min))*H;
-    let yC = H - ((c.close-min)/(max-min))*H;
+    let yH = CH - ((c.high-min)/(max-min))*CH;
+    let yL = CH - ((c.low-min)/(max-min))*CH;
+    let yO = CH - ((c.open-min)/(max-min))*CH;
+    let yC = CH - ((c.close-min)/(max-min))*CH;
     let isUp = c.close >= c.open;
     ctx.strokeStyle = isUp ? '#00e5ff' : '#ff4d8d';
     ctx.fillStyle = isUp ? '#00e5ff' : '#ff4d8d';
@@ -76,17 +80,41 @@ function draw(){
     let top = Math.min(yO,yC), h = Math.max(4, Math.abs(yC-yO));
     ctx.fillRect(x-cw*0.35, top, cw*0.7, h);
   });
-  let yNow = H - ((harga-min)/(max-min))*H;
+  let yNow = CH - ((harga-min)/(max-min))*CH;
   ctx.setLineDash([6,4]); ctx.strokeStyle='#fff';
-  ctx.beginPath(); ctx.moveTo(0,yNow); ctx.lineTo(W,yNow); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = '#7c00ff'; ctx.fillRect(W-110, yNow-12, 110, 24);
-  ctx.fillStyle = 'white'; ctx.font = 'bold 12px Arial';
-  ctx.fillText(formatHarga(harga), W-102, yNow+4);
+  ctx.beginPath(); ctx.moveTo(0,yNow); ctx.lineTo(CW,yNow); ctx.stroke(); ctx.setLineDash([]);
   if(tradeAktif){
-    let yOpen = H - ((tradeAktif.openPrice-min)/(max-min))*H;
+    let yOpen = CH - ((tradeAktif.openPrice-min)/(max-min))*CH;
     ctx.strokeStyle = tradeAktif.dir==='LONG' ? '#00e5ff' : '#ff4d8d';
-    ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(0,yOpen); ctx.lineTo(W,yOpen); ctx.stroke(); ctx.setLineDash([]);
+    ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(0,yOpen); ctx.lineTo(CW,yOpen); ctx.stroke(); ctx.setLineDash([]);
   }
+  ctx.fillStyle = '#0b0014'; ctx.fillRect(CW, 0, rightW, CH);
+  ctx.font = '11px Arial'; ctx.textAlign = 'left';
+  let isSaham = ['BBCA','BBRI','BMRI','TLKM','ASII','ANTM','GOTO'].includes(pairNow);
+  for(let i=0;i<=5;i++){
+    let price = max - (max-min) * i / 5;
+    let y = (CH / 5) * i;
+    ctx.fillStyle = '#a78bfa';
+    let label = pairNow==='BTC/USD' ? Math.round(price).toLocaleString('en-US') : isSaham ? Math.round(price).toLocaleString('id-ID') : price.toFixed(5);
+    ctx.fillText(label, CW+6, y+4);
+    ctx.strokeStyle = '#2a1a4a'; ctx.beginPath(); ctx.moveTo(CW,y); ctx.lineTo(W,y); ctx.stroke();
+  }
+  ctx.fillStyle = '#7c00ff'; ctx.fillRect(CW, yNow-11, rightW, 22);
+  ctx.fillStyle = 'white'; ctx.font = 'bold 11px Arial';
+  let nowLabel = isSaham ? Math.round(harga).toLocaleString('id-ID') : (pairNow==='BTC/USD' ? Math.round(harga).toLocaleString('en-US') : harga.toFixed(5));
+  ctx.fillText(nowLabel, CW+6, yNow+4);
+  ctx.fillStyle = '#0b0014'; ctx.fillRect(0, CH, W, bottomH);
+  ctx.fillStyle = '#a78bfa'; ctx.font = '11px Arial'; ctx.textAlign = 'center';
+  let now = new Date();
+  for(let i=0;i<candles.length;i+=5){
+    let x = i*cw + cw/2;
+    let menitLalu = (candles.length - i) * 1;
+    let t = new Date(now.getTime() - menitLalu*60000);
+    let jam = String(t.getHours()).padStart(2,'0') + ':' + String(t.getMinutes()).padStart(2,'0');
+    ctx.fillText(jam, x, CH+15);
+  }
+  ctx.fillStyle = '#ffcc00'; ctx.font = 'bold 11px Arial';
+  ctx.fillText(String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'), CW+39, CH+15);
   updateIndikator();
 }
 
