@@ -39,3 +39,49 @@ textarea{width:100%;background:#0b0014;border:1px solid #3a1a6b;color:white;bord
 .loss{color:#ff4d8d}
 .disclaimer{font-size:10px;color:#888;text-align:center;line-height:1.5}
 @media(max-width:900px){main{flex-direction:column}.right{width:100%;max-height:50vh}.left{height:50vh}}
+
+/* ===== TAMBAHAN BRO - PROFESIONAL + PASAR SAHAM - JANGAN HAPUS YANG ATAS ===== */
+
+/* Biar keliatan pro: header ada bayangan, card ada efek naik pas di-hover */
+header{box-shadow:0 4px 20px rgba(0,0,0,.5);position:relative;z-index:10}
+.card{box-shadow:0 4px 15px rgba(0,0,0,.3);transition:transform .2s, border-color .2s}
+.card:hover{transform:translateY(-1px);border-color:#7c00ff}
+.btn-long,.btn-short{transition:transform .1s, filter .2s}
+.btn-long:active,.btn-short:active{transform:scale(.97)}
+.btn-long:hover,.btn-short:hover{filter:brightness(1.1)}
+.row button:hover{background:#7c00ff}
+.toolbar select{cursor:pointer;max-width:220px}
+.toolbar select:hover{border-color:#7c00ff}
+
+/* Scrollbar kanan biar rapi ala TradingView */
+.right::-webkit-scrollbar{width:6px}
+.right::-webkit-scrollbar-thumb{background:#3a1a6b;border-radius:10px}
+.right::-webkit-scrollbar-track{background:transparent}
+
+/* TAB PASAR - CRYPTO / FOREX / SAHAM */
+.market-tabs{display:flex;gap:6px;margin-bottom:10px}
+.market-tabs button{flex:1;background:#0b0014;border:1px solid #3a1a6b;color:#a78bfa;padding:8px 4px;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer;letter-spacing:.5px}
+.market-tabs button.active{background:#7c00ff;color:white;border-color:#7c00ff}
+
+/* BADGE JENIS PASAR - muncul di deket harga */
+.market-badge{font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px;letter-spacing:1px;margin-left:8px;vertical-align:middle}
+.market-badge.saham{background:#ffcc00;color:#000}
+.market-badge.crypto{background:#00e5ff;color:#000}
+.market-badge.forex{background:#00b894;color:#000}
+.market-badge.gold{background:#ffd700;color:#000}
+
+/* LIST SAHAM - kalo lu bikin daftar saham di kanan */
+.stock-list{display:flex;flex-direction:column;gap:6px}
+.stock-item{display:flex;justify-content:space-between;align-items:center;background:#0b0014;border:1px solid #2a1a4a;padding:8px 10px;border-radius:10px;cursor:pointer}
+.stock-item:hover{border-color:#7c00ff}
+.stock-item.active{border-color:#00e5ff;background:#1e0a3d}
+.stock-item b{font-size:13px}
+.stock-item small{color:#a78bfa;font-size:10px;display:block}
+.stock-item .stock-price{font-weight:800;font-size:13px;text-align:right}
+.stock-item .stock-price span{font-size:10px;display:block;font-weight:600}
+
+/* Harga saham biar beda, pake warna kuning emas */
+.harga.saham{color:#ffcc00}
+
+/* Biar di HP tab nya ga berantakan */
+@media(max-width:900px){.market-tabs button{font-size:10px;padding:7px 2px}}
