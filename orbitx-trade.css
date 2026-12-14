@@ -117,3 +117,13 @@ main{height:calc(100vh - 60px) !important;display:flex !important}
 #timeAxis{flex:none !important;padding:6px 92px 6px 14px !important}
 .info-bar{flex:none !important}
 .right{height:100% !important;overflow-y:auto !important;max-height:none !important;padding-bottom:20px !important}
+/* FINAL - 1 LAYAR DIAM KAYA QUOTEX, GA USAH SCROLL */
+body{height:100vh !important;overflow:hidden !important}
+main{height:calc(100vh - 60px) !important;display:flex !important;overflow:hidden !important}
+.left{height:100% !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;min-height:0 !important}
+.toolbar{flex:none !important}
+.market-tabs{flex:none !important}
+#chart{flex:1 !important;min-height:0 !important;height:auto !important;max-height:none !important;width:100% !important}
+#timeAxis{flex:none !important}
+.info-bar{flex:none !important}
+.right{height:100% !important;overflow-y:auto !important;overflow-x:hidden !important}
