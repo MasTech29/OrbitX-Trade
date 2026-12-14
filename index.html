@@ -6,6 +6,7 @@
 <title>ORBITX-LAB | Simulator Edukasi Trading</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="stylesheet" href="orbitx-trade.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
@@ -35,6 +36,13 @@
       <option value="BTC/USD">BTC / USD - Latihan</option>
       <option value="EUR/USD">EUR / USD - Latihan</option>
       <option value="XAU/USD">GOLD / USD - Latihan</option>
+      <option value="BBCA">BBCA - Bank BCA (Saham)</option>
+      <option value="BBRI">BBRI - Bank BRI (Saham)</option>
+      <option value="BMRI">BMRI - Bank Mandiri (Saham)</option>
+      <option value="TLKM">TLKM - Telkom (Saham)</option>
+      <option value="ASII">ASII - Astra (Saham)</option>
+      <option value="ANTM">ANTM - Aneka Tambang (Saham)</option>
+      <option value="GOTO">GOTO - GoTo (Saham)</option>
     </select>
     <select id="modeSelect">
       <option>Mode: Belajar Candle</option>
@@ -42,12 +50,32 @@
       <option>Mode: Latihan Support</option>
     </select>
     <div class="harga up" id="hargaNow">1.43839</div>
+    <span class="market-badge crypto" id="marketBadge">CRYPTO</span>
+  </div>
+  <div class="market-tabs" style="padding:8px 14px 0;background:#12051f">
+    <button onclick="pilihMarket('CRYPTO')" id="tabCRYPTO" class="active">🪙 CRYPTO</button>
+    <button onclick="pilihMarket('FOREX')" id="tabFOREX">💱 FOREX</button>
+    <button onclick="pilihMarket('SAHAM')" id="tabSAHAM">📈 SAHAM IDX</button>
+    <button onclick="pilihMarket('GOLD')" id="tabGOLD">🥇 GOLD</button>
   </div>
   <canvas id="chart"></canvas>
   <div class="info-bar"><span>🕯️ Chart Simulator ORBITX-LAB</span><span id="rsiInfo">RSI: -</span><span id="trendInfo">Trend: -</span><span id="winRateInfo">Win Rate: 0% (0/0)</span><span id="lastUpdate">-</span></div>
 </div>
 
 <div class="right">
+  <div class="card">
+    <h4>📈 PASAR SAHAM INDONESIA</h4>
+    <div class="stock-list">
+      <div class="stock-item" onclick="document.getElementById('pairSelect').value='BBCA';gantiPair()"><span><b>BBCA</b><small>Bank Central Asia</small></span><span class="stock-price">Rp 10.150<span style="color:#00e5ff">SAHAM</span></span></div>
+      <div class="stock-item" onclick="document.getElementById('pairSelect').value='BBRI';gantiPair()"><span><b>BBRI</b><small>Bank Rakyat Indonesia</small></span><span class="stock-price">Rp 4.250<span style="color:#00e5ff">SAHAM</span></span></div>
+      <div class="stock-item" onclick="document.getElementById('pairSelect').value='BMRI';gantiPair()"><span><b>BMRI</b><small>Bank Mandiri</small></span><span class="stock-price">Rp 6.100<span style="color:#00e5ff">SAHAM</span></span></div>
+      <div class="stock-item" onclick="document.getElementById('pairSelect').value='TLKM';gantiPair()"><span><b>TLKM</b><small>Telkom Indonesia</small></span><span class="stock-price">Rp 2.850<span style="color:#00e5ff">SAHAM</span></span></div>
+      <div class="stock-item" onclick="document.getElementById('pairSelect').value='ASII';gantiPair()"><span><b>ASII</b><small>Astra International</small></span><span class="stock-price">Rp 5.050<span style="color:#00e5ff">SAHAM</span></span></div>
+      <div class="stock-item" onclick="document.getElementById('pairSelect').value='ANTM';gantiPair()"><span><b>ANTM</b><small>Aneka Tambang</small></span><span class="stock-price">Rp 1.725<span style="color:#00e5ff">SAHAM</span></span></div>
+      <div class="stock-item" onclick="document.getElementById('pairSelect').value='GOTO';gantiPair()"><span><b>GOTO</b><small>GoTo Gojek Tokopedia</small></span><span class="stock-price">Rp 68<span style="color:#00e5ff">SAHAM</span></span></div>
+    </div>
+    <p style="font-size:10px;color:#a78bfa;margin-top:8px;text-align:center">Klik saham di atas buat langsung ganti chart 👆</p>
+  </div>
   <div class="card">
     <h4>⏱️ DURASI LATIHAN</h4>
     <div class="row"><button onclick="ubahWaktu(-30)">-</button><input id="waktuInput" value="01:00" readonly><button onclick="ubahWaktu(30)">+</button></div>
@@ -86,5 +114,20 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="orbitx-trade.js"></script>
+<script>
+// TAMBAHAN - TAB PASAR + BADGE, TANPA UBAH YANG LAIN
+function pilihMarket(tipe){
+  document.querySelectorAll('.market-tabs button').forEach(b=>b.classList.remove('active'));
+  let tab = document.getElementById('tab'+tipe);
+  if(tab) tab.classList.add('active');
+  let sel = document.getElementById('pairSelect');
+  let badge = document.getElementById('marketBadge');
+  if(tipe==='CRYPTO'){ sel.value='BTC/USD'; badge.innerText='CRYPTO'; badge.className='market-badge crypto'; }
+  if(tipe==='FOREX'){ sel.value='EUR/USD'; badge.innerText='FOREX'; badge.className='market-badge forex'; }
+  if(tipe==='SAHAM'){ sel.value='BBCA'; badge.innerText='SAHAM IDX'; badge.className='market-badge saham'; }
+  if(tipe==='GOLD'){ sel.value='XAU/USD'; badge.innerText='GOLD'; badge.className='market-badge gold'; }
+  gantiPair();
+}
+</script>
 </body>
 </html>
